@@ -18,3 +18,8 @@
 
 ## Testing
 - **Unit Tests:** Added unit tests for `convertTemperature` and `convertWindSpeed` helpers using `vitest`.
+## 30 Ocak 2026 - API Hata Yönetim İyileştirmesi
+
+*   **Özellik:** API çağrıları için özel hata sınıfları eklendi.
+*   **Detay:** `src/utils/errors.ts` dosyası oluşturularak `ApiError` ve `NetworkError` sınıfları tanımlandı. `src/utils/api.ts` dosyasındaki `fetchWithRetry` fonksiyonu, başarısız HTTP isteklerinde `ApiError` fırlatacak şekilde güncellendi.
+*   **Test:** Unit testler (`src/utils/__tests__/api.test.ts`) yazılarak ve mevcut testler çalıştırılarak doğrulandı.
