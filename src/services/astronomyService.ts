@@ -1,6 +1,7 @@
 
 import { AstronomyData } from '../types';
 import { translateToTurkish } from './translationService';
+import { fetchWithRetry } from '../utils/api';
 
 const NASA_API_URL = 'https://api.nasa.gov/planetary/apod';
 const API_KEY = 'DEMO_KEY'; // Rate limits apply.
@@ -16,12 +17,7 @@ const FALLBACK_DATA: AstronomyData = {
 
 export const fetchAstronomyPicture = async (): Promise<AstronomyData | null> => {
   try {
-    const response = await fetch(`${NASA_API_URL}?api_key=${API_KEY}`);
-    
-    if (!response.ok) {
-      console.warn(`NASA API Error: ${response.status}. Using fallback.`);
-      return FALLBACK_DATA;
-    }
+    const response = await fetchWithRetry(`${NASA_API_URL}?api_key=${API_KEY}`, {}, 2, 500);
 
     const data = await response.json();
     
