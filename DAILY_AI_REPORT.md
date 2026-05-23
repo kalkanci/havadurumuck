@@ -18,3 +18,9 @@
 
 ## Testing
 - **Unit Tests:** Added unit tests for `convertTemperature` and `convertWindSpeed` helpers using `vitest`.
+
+## Refactoring (API Error Handling)
+- **API Error Classes:** Created `ApiError` and `NetworkError` domain-specific error classes in `src/utils/errors.ts`.
+- **fetchWithRetry Update:** Updated `fetchWithRetry` in `src/utils/api.ts` to properly throw `ApiError` and `NetworkError` after exhausting retries or encountering un-retryable HTTP statuses.
+- **Service Updates:** Migrated all `fetch` calls in `astronomyService.ts` and `translationService.ts` to use `fetchWithRetry`. Updated `weatherService.ts`, `astronomyService.ts`, and `translationService.ts` to gracefully catch and handle the new custom errors, maintaining fallback states for maximum resilience.
+- **Unit Tests:** Added extensive unit tests in `src/utils/__tests__/api.test.ts` to verify exponential backoff, retry logic, and proper error throwing.

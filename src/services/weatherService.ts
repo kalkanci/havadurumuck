@@ -1,6 +1,7 @@
 
 import { WeatherData, GeoLocation, AirQuality, PublicHoliday } from '../types';
 import { fetchWithRetry } from '../utils/api';
+import { ApiError, NetworkError } from '../utils/errors';
 
 const SEARCH_API_URL = 'https://nominatim.openstreetmap.org/search';
 const WEATHER_API_URL = 'https://api.open-meteo.com/v1/forecast';
@@ -68,7 +69,11 @@ export const getDetailedAddress = async (lat: number, lon: number): Promise<{ ci
 
     return { city: mainName, address: subText, country: country, countryCode };
   } catch (error) {
-    console.warn("Reverse geocoding failed", error);
+    if (error instanceof ApiError || error instanceof NetworkError) {
+      console.warn(`Reverse geocoding failed (${error.name}): ${error.message}`);
+    } else {
+      console.warn("Reverse geocoding failed", error);
+    }
     return { city: 'Konum Bulunamadı', address: '', country: '', countryCode: '' };
   }
 };
@@ -113,7 +118,11 @@ export const searchCity = async (query: string): Promise<GeoLocation[]> => {
     });
 
   } catch (error) {
-    console.error("Geocoding error:", error);
+    if (error instanceof ApiError || error instanceof NetworkError) {
+      console.error(`Geocoding error (${error.name}): ${error.message}`);
+    } else {
+      console.error("Geocoding error:", error);
+    }
     return [];
   }
 };
@@ -145,17 +154,22 @@ export const fetchWeather = async (lat: number, lon: number): Promise<WeatherDat
   });
 
   try {
+    // Air quality fails shouldn't break weather
+    const aqiPromise = fetchWithRetry(`${AIR_QUALITY_API_URL}?${aqiParams.toString()}`)
+      .catch(err => {
+        if (err instanceof ApiError || err instanceof NetworkError) {
+          console.warn(`AQI Fetch Error (${err.name}): ${err.message}`);
+        } else {
+          console.warn("AQI fetch failed:", err);
+        }
+        return new Response(JSON.stringify({}), { status: 200, headers: { 'Content-Type': 'application/json' } });
+      });
+
     const [weatherRes, aqiRes] = await Promise.all([
       fetchWithRetry(`${WEATHER_API_URL}?${weatherParams.toString()}`),
-      fetchWithRetry(`${AIR_QUALITY_API_URL}?${aqiParams.toString()}`)
+      aqiPromise
     ]);
 
-    if (!weatherRes.ok) {
-        const errorText = await weatherRes.text();
-        console.error("Open-Meteo API Error:", errorText);
-        throw new Error(`Weather fetch failed: ${weatherRes.status}`);
-    }
-    
     const weatherData = await weatherRes.json();
     let aqiData: AirQuality | undefined;
 
@@ -172,7 +186,11 @@ export const fetchWeather = async (lat: number, lon: number): Promise<WeatherDat
     };
 
   } catch (error) {
-    console.error("API Error:", error);
+    if (error instanceof ApiError || error instanceof NetworkError) {
+      console.error(`Weather API Error (${error.name}): ${error.message}`);
+    } else {
+      console.error("API Error:", error);
+    }
     throw error;
   }
 };
@@ -185,7 +203,11 @@ export const fetchHolidays = async (year: number, countryCode: string): Promise<
         const data = await res.json();
         return data || [];
     } catch (error) {
-        console.warn("Holiday fetch error:", error);
+        if (error instanceof ApiError || error instanceof NetworkError) {
+            console.warn(`Holiday fetch error (${error.name}): ${error.message}`);
+        } else {
+            console.warn("Holiday fetch error:", error);
+        }
         return [];
     }
 };
