@@ -1,3 +1,5 @@
+import { ApiError, NetworkError } from './errors';
+
 /**
  * Enhanced fetch with retry logic and exponential backoff
  */
@@ -12,14 +14,24 @@ export async function fetchWithRetry(url: string, options: RequestInit = {}, ret
             return fetchWithRetry(url, options, retries - 1, backoff * 2);
         }
     }
+
+    if (!res.ok) {
+        throw new ApiError(`HTTP Error: ${res.status} ${res.statusText}`, res.status);
+    }
+
     return res;
-  } catch (err) {
+  } catch (err: any) {
     // Retry on network errors
-    if (retries > 0) {
+    if (retries > 0 && !(err instanceof ApiError)) {
         console.warn(`Request failed with network error. Retrying in ${backoff}ms... (${retries} attempts left)`, err);
         await new Promise(r => setTimeout(r, backoff));
         return fetchWithRetry(url, options, retries - 1, backoff * 2);
     }
-    throw err;
+
+    if (err instanceof ApiError) {
+        throw err;
+    }
+
+    throw new NetworkError(err.message || 'Network request failed');
   }
 }

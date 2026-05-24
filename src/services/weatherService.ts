@@ -147,19 +147,13 @@ export const fetchWeather = async (lat: number, lon: number): Promise<WeatherDat
   try {
     const [weatherRes, aqiRes] = await Promise.all([
       fetchWithRetry(`${WEATHER_API_URL}?${weatherParams.toString()}`),
-      fetchWithRetry(`${AIR_QUALITY_API_URL}?${aqiParams.toString()}`)
+      fetchWithRetry(`${AIR_QUALITY_API_URL}?${aqiParams.toString()}`).catch(() => undefined)
     ]);
 
-    if (!weatherRes.ok) {
-        const errorText = await weatherRes.text();
-        console.error("Open-Meteo API Error:", errorText);
-        throw new Error(`Weather fetch failed: ${weatherRes.status}`);
-    }
-    
     const weatherData = await weatherRes.json();
     let aqiData: AirQuality | undefined;
 
-    if (aqiRes.ok) {
+    if (aqiRes && aqiRes.ok) {
       const aqiJson = await aqiRes.json();
       if (aqiJson.current) {
         aqiData = aqiJson.current;
@@ -171,8 +165,8 @@ export const fetchWeather = async (lat: number, lon: number): Promise<WeatherDat
       air_quality: aqiData
     };
 
-  } catch (error) {
-    console.error("API Error:", error);
+  } catch (error: any) {
+    console.error("Weather Fetch Error:", error.message || error);
     throw error;
   }
 };
