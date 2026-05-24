@@ -18,3 +18,9 @@
 
 ## Testing
 - **Unit Tests:** Added unit tests for `convertTemperature` and `convertWindSpeed` helpers using `vitest`.
+
+## Refactoring - API Error Handling
+- **Custom Error Types:** Added `ApiError` and `NetworkError` to `src/utils/errors.ts`.
+- **fetchWithRetry Update:** Updated `src/utils/api.ts` to properly throw custom errors for HTTP failures instead of blindly returning the unhandled response or generic Error.
+- **Service Integration:** Updated `fetchWeather` in `src/services/weatherService.ts` to catch custom errors and report failure gracefully, while protecting the fallback for failing Air Quality secondary API payloads using `.catch(() => undefined)`.
+- **Testing:** Implemented test suite covering 200, 404, 500, and Network failure conditions in `src/utils/__tests__/api.test.ts`. All checks passed.
