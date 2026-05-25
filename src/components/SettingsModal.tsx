@@ -1,7 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { X, Settings, Vibrate, Thermometer, Wind } from 'lucide-react';
+import { X, Settings, Vibrate, Thermometer, Wind, Download } from 'lucide-react';
 import { AppSettings } from '../types';
 
 interface SettingsModalProps {
@@ -9,9 +9,10 @@ interface SettingsModalProps {
   onClose: () => void;
   settings: AppSettings;
   onUpdate: (newSettings: AppSettings) => void;
+  onInstall?: () => void;
 }
 
-const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, settings, onUpdate }) => {
+const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, settings, onUpdate, onInstall }) => {
   const [isClosing, setIsClosing] = useState(false);
 
   // Lock body scroll
@@ -129,6 +130,24 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, settings
                     {settings.windSpeedUnit === 'kmh' ? 'km/h' : 'mph'}
                 </div>
             </button>
+
+            {/* Install PWA Button */}
+            {onInstall && (
+                <button
+                    onClick={onInstall}
+                    className="w-full bg-blue-600 hover:bg-blue-500 p-4 rounded-2xl flex items-center justify-between group active:scale-[0.98] transition-all mt-4"
+                >
+                    <div className="flex items-center gap-3">
+                        <div className="p-2 bg-white/20 rounded-lg text-white">
+                            <Download size={18} />
+                        </div>
+                        <div className="text-left">
+                            <span className="block text-white font-bold text-sm">Uygulamayı Yükle</span>
+                            <span className="text-xs text-blue-100">Daha iyi bir deneyim için</span>
+                        </div>
+                    </div>
+                </button>
+            )}
         </div>
 
         <div className="mt-6 text-center">
