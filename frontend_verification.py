@@ -49,6 +49,35 @@ def run():
             # Take screenshot of Fahrenheit State
             page.screenshot(path="fahrenheit.png")
             print("Screenshot fahrenheit.png taken")
+
+            # Now test PWA Install Button
+            # Reload to dismiss any overlapping PWA Install Banner
+            page.evaluate("sessionStorage.setItem('pwa_dismissed', 'true')")
+            page.reload()
+            try:
+                page.wait_for_selector("text=İstanbul", timeout=15000)
+            except:
+                pass
+
+            print("Dispatching beforeinstallprompt event...")
+            page.evaluate("window.dispatchEvent(new Event('beforeinstallprompt'))")
+            time.sleep(1)
+
+            print("Opening settings for PWA test...")
+            page.locator('button[aria-label="Ayarlar"]').click()
+            time.sleep(1)
+
+            # Check if Install PWA Button is visible
+            print("Checking PWA install button...")
+            install_btn = page.locator('text=Uygulamayı Yükle')
+            if install_btn.is_visible():
+                print("Install PWA button is visible in Settings Modal.")
+                page.screenshot(path="settings_modal_with_install.png")
+                print("Screenshot settings_modal_with_install.png taken")
+            else:
+                print("Install PWA button is NOT visible!")
+                page.screenshot(path="error_no_install_btn.png")
+
         except Exception as e:
             print(f"Error interacting with UI: {e}")
             page.screenshot(path="error.png")
