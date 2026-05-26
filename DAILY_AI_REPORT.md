@@ -18,3 +18,8 @@
 
 ## Testing
 - **Unit Tests:** Added unit tests for `convertTemperature` and `convertWindSpeed` helpers using `vitest`.
+## API Error Handling Refactoring
+- Created `src/utils/errors.ts` to define custom `ApiError` and `NetworkError` classes.
+- Updated `fetchWithRetry` in `src/utils/api.ts` to throw `ApiError` on non-ok HTTP responses and `NetworkError` on repeated network failures.
+- Replaced native `fetch()` calls with `fetchWithRetry` in `src/services/imageService.ts`, `src/services/translationService.ts`, and `src/services/astronomyService.ts` for robust error handling.
+- Added comprehensive unit tests for `fetchWithRetry` in `src/utils/__tests__/api.test.ts`.
