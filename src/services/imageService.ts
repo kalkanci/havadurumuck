@@ -1,5 +1,7 @@
 
 // Wikipedia API kullanarak şehrin ana görselini bulur
+import { fetchWithRetry } from '../utils/api';
+
 export const getCityImage = async (cityName: string): Promise<string | null> => {
   try {
     // 1. Wikipedia Arama
@@ -7,7 +9,7 @@ export const getCityImage = async (cityName: string): Promise<string | null> => 
     // 'pithumbsize=1080' ile yüksek çözünürlük hedefliyoruz.
     const endpoint = `https://tr.wikipedia.org/w/api.php?action=query&prop=pageimages&format=json&piprop=original&titles=${encodeURIComponent(cityName)}&origin=*`;
     
-    const response = await fetch(endpoint);
+    const response = await fetchWithRetry(endpoint);
     const data = await response.json();
     
     // API yanıtını parse et
@@ -24,7 +26,7 @@ export const getCityImage = async (cityName: string): Promise<string | null> => 
 
     // Eğer Türkçe Wikipedia'da görsel yoksa İngilizce'yi dene
     const enEndpoint = `https://en.wikipedia.org/w/api.php?action=query&prop=pageimages&format=json&piprop=original&titles=${encodeURIComponent(cityName)}&origin=*`;
-    const enRes = await fetch(enEndpoint);
+    const enRes = await fetchWithRetry(enEndpoint);
     const enData = await enRes.json();
     const enPages = enData.query?.pages;
     if (enPages) {

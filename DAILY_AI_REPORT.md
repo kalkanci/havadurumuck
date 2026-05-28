@@ -18,3 +18,11 @@
 
 ## Testing
 - **Unit Tests:** Added unit tests for `convertTemperature` and `convertWindSpeed` helpers using `vitest`.
+
+## Features
+- **PWA Installation in Settings:** Added PWA install button utilizing the Download icon in `SettingsModal`, only rendered when the `onInstall` callback is provided. Wired `App.tsx`'s deferred prompt to this prop.
+- **API Retry Logic:** Refactored `astronomyService`, `translationService`, and `imageService` to use `fetchWithRetry` for robust error handling and exponential backoffs instead of the native fetch API.
+
+## Testing
+- **SettingsModal:** Added Vitest tests ensuring the install button correctly renders only when `onInstall` is provided.
+- **Service Refactoring Tests:** Added Vitest tests to mock and ensure `fetchWithRetry` is properly utilized across astronomy, translation, and image services.
