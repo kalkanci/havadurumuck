@@ -201,7 +201,7 @@ export const useNetworkStatus = (): { online: boolean; effectiveType: string } =
  * Request Animation Frame Wrapper
  */
 export const useRAF = (callback: FrameRequestCallback) => {
-  const frameId = React.useRef<number>();
+  const frameId = React.useRef<number | undefined>(undefined);
 
   React.useEffect(() => {
     frameId.current = requestAnimationFrame(callback);
