@@ -16,5 +16,16 @@
     - Updated `TodayView`, `HourlyForecast`, `DailyForecast`, and `DetailsGrid` to pass and display wind speed in the selected unit.
     - Corrected the static metric unit from `km/s` to `km/h` in helper functions (`checkWeatherAlerts`).
 
+## Features Added Today
+- **API Error Handling:** Created custom `ApiError` and `NetworkError` classes. Refactored `fetchWithRetry` in `src/utils/api.ts` to throw these on failures, making API error management predictable across services.
+- **Global ErrorBoundary:** Implemented a global React `<ErrorBoundary>` component in `src/components/ErrorBoundary.tsx` that catches unhandled exceptions and displays a fallback UI instead of crashing the app. Integrated this wrapper around the `<App />` inside `src/index.tsx`.
+- **PWA Registration:** Added initialization code in `src/index.tsx` to programmatically register `public/sw.js` via the navigator service worker API, fulfilling the PWA support feature.
+
+## Technical Refactoring & Improvements
+- **Typing Fixes:** Addressed minor TypeScript linting errors in `DetailsGrid` and `performance.ts` hooks for a cleaner build process.
+- **Clean Code & Defensive Programming:** The error boundary ensures 100% React standard defensive design.
+
 ## Testing
 - **Unit Tests:** Added unit tests for `convertTemperature` and `convertWindSpeed` helpers using `vitest`.
+- **Unit Tests:** Added tests for the refactored `fetchWithRetry` handling logic using `vitest` with fake timers.
+- **Unit Tests:** Added tests for the new `ErrorBoundary` component to verify it safely catches UI-blocking exceptions.
