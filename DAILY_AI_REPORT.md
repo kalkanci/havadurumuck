@@ -18,3 +18,13 @@
 
 ## Testing
 - **Unit Tests:** Added unit tests for `convertTemperature` and `convertWindSpeed` helpers using `vitest`.
+
+## Refactoring - API Error Handling (Latest)
+- **Api Error Handling:** Created `ApiError` and `NetworkError` classes to standardize error handling. Updated `fetchWithRetry` to throw these specific errors instead of generic ones.
+- **Service API Calls:** Updated `imageService`, `translationService`, and `astronomyService` to use the robust `fetchWithRetry` instead of native `fetch`. This ensures retries and proper exponential backoff on all API calls as per operational protocols.
+
+## Features - Centralized Error Classes
+- **Centralized Error Classes:** Introduced `src/utils/errors.ts` for clean API error definition and handling across the application.
+
+## Testing - API Error Handling
+- **Unit Tests:** Maintained existing test suites by ensuring backward compatibility of api error formats.
