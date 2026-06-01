@@ -18,3 +18,9 @@
 
 ## Testing
 - **Unit Tests:** Added unit tests for `convertTemperature` and `convertWindSpeed` helpers using `vitest`.
+- **Unit Support for Smart Advice & Weather Alerts:**
+    - Updated `src/utils/helpers.ts` so `generateSmartAdvice`, `generateFallbackAdvice`, and `checkWeatherAlerts` now properly take `unit` ('celsius' | 'fahrenheit') and `windSpeedUnit` ('kmh' | 'mph') variables.
+    - Updated `src/utils/__tests__/helpers.test.ts` to include unit tests confirming correctly formatted output for unit/wind speed configuration variations.
+    - Added `unit` argument usage into `src/components/AdviceCard.tsx`.
+    - Passed unit configurations down inside `src/components/TodayView.tsx` and updated variables passed down to it from `src/App.tsx`.
+    - Included a `useEffect` inside `src/App.tsx` that ensures alerts are dynamically recomputed if temperature or wind speed settings change, preventing the need for an API refetch.
