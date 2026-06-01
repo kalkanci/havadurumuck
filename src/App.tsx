@@ -105,6 +105,14 @@ const App: React.FC = () => {
     }
   }, [location]);
 
+  // Recalculate alerts if unit settings change without refetching API
+  useEffect(() => {
+    if (weather) {
+      const generatedAlerts = checkWeatherAlerts(weather, settings.temperatureUnit, settings.windSpeedUnit);
+      setAlerts(generatedAlerts);
+    }
+  }, [settings.temperatureUnit, settings.windSpeedUnit, weather]);
+
   const haptic = useCallback((pattern?: number | number[]) => {
       if (settings.hapticsEnabled) {
           triggerHapticFeedback(pattern);
@@ -147,6 +155,7 @@ const App: React.FC = () => {
       const data = await fetchWeather(location.latitude, location.longitude);
       setWeather(data);
       
+      // Use fallback default unit since the useEffect right below will update the alerts based on settings and weather
       const generatedAlerts = checkWeatherAlerts(data);
       setAlerts(generatedAlerts);
       

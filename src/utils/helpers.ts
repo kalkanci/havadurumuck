@@ -27,7 +27,7 @@ export const calculateDistance = (lat1: number, lon1: number, lat2: number, lon2
 };
 
 // Akıllı Tavsiye Motoru (Gelişmiş Mantık)
-export const generateSmartAdvice = (weather: WeatherData): AdviceResponse => {
+export const generateSmartAdvice = (weather: WeatherData, unit: 'celsius' | 'fahrenheit' = 'celsius'): AdviceResponse => {
   const { current, daily, air_quality } = weather;
   const temp = current.temperature_2m;
   const code = current.weather_code;
@@ -38,6 +38,9 @@ export const generateSmartAdvice = (weather: WeatherData): AdviceResponse => {
   let mood = "Dengeli";
   let advice = "Hava koşulları standart seyrediyor.";
   let activities: string[] = [];
+
+  const tempDisplay = Math.round(convertTemperature(temp, unit));
+  const unitSymbol = unit === 'celsius' ? '°C' : '°F';
 
   // --- 1. GECE MODU ---
   if (!isDay) {
@@ -80,13 +83,13 @@ export const generateSmartAdvice = (weather: WeatherData): AdviceResponse => {
   // Aşırı Sıcak (>32°C)
   else if (temp > 32) { 
      mood = "Kavurucu";
-     advice = "Güneş yakıcı seviyede. Dışarıda fazla kalmamaya ve bol sıvı tüketmeye dikkat et.";
+     advice = `Sıcaklık ${tempDisplay}${unitSymbol} ile güneş yakıcı seviyede. Dışarıda fazla kalmamaya ve bol sıvı tüketmeye dikkat et.`;
      activities = ["Yüzme Havuzu", "Kliması Olan Mekanlar", "Soğuk Kahve Molası", "Siesta"];
   } 
   // Soğuk (<5°C)
   else if (temp < 5) { 
      mood = "Dondurucu";
-     advice = "Hava ısırıyor! Kat kat giyinmeden kapıdan çıkma. Sıcak içecekler en iyi dostun olacak.";
+     advice = `Sıcaklık ${tempDisplay}${unitSymbol}. Hava ısırıyor! Kat kat giyinmeden kapıdan çıkma. Sıcak içecekler en iyi dostun olacak.`;
      activities = ["Sıcak Çikolata", "Arkadaş Evinde Toplanma", "Termal Giyim Alışverişi"];
   } 
   // Rüzgarlı (>30 km/h)
@@ -117,14 +120,14 @@ export const generateSmartAdvice = (weather: WeatherData): AdviceResponse => {
 };
 
 // Fallback is simply calling the smart advice now
-export const generateFallbackAdvice = (current: CurrentWeather): AdviceResponse => {
+export const generateFallbackAdvice = (current: CurrentWeather, unit: 'celsius' | 'fahrenheit' = 'celsius'): AdviceResponse => {
     // Mock weather data structure for simple fallback
     return generateSmartAdvice({
         current,
         daily: { uv_index_max: [0], precipitation_probability_max: [0] } as any,
         hourly: {} as any,
         latitude: 0, longitude: 0, generationtime_ms: 0, utc_offset_seconds: 0, elevation: 0, current_units: {}
-    });
+    }, unit);
 };
 
 // 24 Saatlik Format (HH:mm)
@@ -177,10 +180,13 @@ export const triggerHapticFeedback = (pattern: number | number[] = 10) => {
 };
 
 // --- HAVA DURUMU UYARILARI ANALİZİ ---
-export const checkWeatherAlerts = (weather: WeatherData): WeatherAlert[] => {
+export const checkWeatherAlerts = (weather: WeatherData, unit: 'celsius' | 'fahrenheit' = 'celsius', windSpeedUnit: 'kmh' | 'mph' = 'kmh'): WeatherAlert[] => {
     const alerts: WeatherAlert[] = [];
     const current = weather.current;
     const daily = weather.daily;
+
+    const unitSymbol = unit === 'celsius' ? '°C' : '°F';
+    const windSymbol = windSpeedUnit === 'kmh' ? 'km/h' : 'mph';
 
     // 1. Fırtına / Şiddetli Yağmur (Code 95-99, 65, 82)
     const severeCodes = [95, 96, 99, 65, 82];
@@ -199,7 +205,7 @@ export const checkWeatherAlerts = (weather: WeatherData): WeatherAlert[] => {
             type: 'heat',
             level: 'warning',
             title: 'Aşırı Sıcak',
-            message: `Sıcaklık ${Math.round(current.temperature_2m)}°C'ye ulaştı. Bol su tüketin ve güneşten korunun.`
+            message: `Sıcaklık ${Math.round(convertTemperature(current.temperature_2m, unit))}${unitSymbol}'ye ulaştı. Bol su tüketin ve güneşten korunun.`
         });
     }
 
@@ -219,7 +225,7 @@ export const checkWeatherAlerts = (weather: WeatherData): WeatherAlert[] => {
             type: 'wind',
             level: 'warning',
             title: 'Şiddetli Rüzgar',
-            message: `Rüzgar hızı ${current.wind_speed_10m} km/h. Çatı uçması ve ağaç devrilmelerine karşı dikkatli olun.`
+            message: `Rüzgar hızı ${Math.round(convertWindSpeed(current.wind_speed_10m, windSpeedUnit))} ${windSymbol}. Çatı uçması ve ağaç devrilmelerine karşı dikkatli olun.`
         });
     }
 
