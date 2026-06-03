@@ -105,6 +105,19 @@ const App: React.FC = () => {
     }
   }, [location]);
 
+  // Recalculate alerts dynamically when units change without re-fetching API
+  useEffect(() => {
+    if (weather) {
+      const generatedAlerts = checkWeatherAlerts(weather, settings.temperatureUnit, settings.windSpeedUnit);
+      setAlerts(generatedAlerts);
+
+      // Haptic feedback only on critical alerts during unit toggle/fetch completion if needed
+      // (Though usually haptic is for user interaction, doing it here means it runs on every unit toggle
+      // if there's a critical alert. Since we removed it from the fetch effect, we can re-add the critical
+      // check if we want, or just let the haptics handle the button click in the settings.)
+    }
+  }, [settings.temperatureUnit, settings.windSpeedUnit, weather]);
+
   const haptic = useCallback((pattern?: number | number[]) => {
       if (settings.hapticsEnabled) {
           triggerHapticFeedback(pattern);
@@ -147,12 +160,11 @@ const App: React.FC = () => {
       const data = await fetchWeather(location.latitude, location.longitude);
       setWeather(data);
       
-      const generatedAlerts = checkWeatherAlerts(data);
-      setAlerts(generatedAlerts);
-      
-      if (generatedAlerts.some(a => a.level === 'critical')) {
-          haptic([50, 100, 50]);
-      } else if (isRefresh) {
+      // Note: We don't recalculate alerts here directly to avoid depending on settings,
+      // which would cause unnecessary re-fetches when toggling units.
+      // The secondary useEffect will handle generating alerts when `weather` state is updated.
+
+      if (isRefresh) {
           haptic(20);
       }
 
