@@ -508,7 +508,9 @@ const DetailsGrid: React.FC<DetailsGridProps> = ({ weather, unit, windSpeedUnit 
                     {/* Sticky Header with Frosted Glass */}
                     <div className="absolute top-0 left-0 right-0 p-6 z-20 flex items-center justify-between">
                         <div className="px-4 py-2 bg-black/40 backdrop-blur-md rounded-full border border-white/5 flex items-center gap-2">
-                             {React.cloneElement(activeItem?.icon as React.ReactElement, { size: 16 })}
+                             <div className="[&>svg]:w-4 [&>svg]:h-4">
+                               {activeItem?.icon}
+                             </div>
                              <span className="text-xs font-bold text-white uppercase tracking-wider">{activeItem?.label}</span>
                         </div>
                         <button 
