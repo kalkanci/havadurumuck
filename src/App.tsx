@@ -1,9 +1,10 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { Heart, Navigation, RefreshCw, Calendar, CloudSun, Loader2, Settings } from 'lucide-react';
+import { Heart, Navigation, RefreshCw, Calendar, CloudSun, Loader2, Settings, WifiOff } from 'lucide-react';
 import { GeoLocation, WeatherData, WeatherAlert, PublicHoliday, AppSettings, AstronomyData } from './types';
 import { fetchWeather, getDetailedAddress, fetchHolidays } from './services/weatherService';
 import { fetchAstronomyPicture } from './services/astronomyService';
 import { calculateDistance, checkWeatherAlerts, triggerHapticFeedback } from './utils/helpers';
+import { useNetworkStatus } from './utils/performance';
 import Background from './components/Background';
 import Search from './components/Search';
 import SkeletonLoader from './components/SkeletonLoader';
@@ -17,6 +18,8 @@ const SettingsModal = React.lazy(() => import('./components/SettingsModal'));
 const CalendarModal = React.lazy(() => import('./components/CalendarModal'));
 
 const App: React.FC = () => {
+  const { online } = useNetworkStatus();
+
   // Start with NO location to show splash screen
   const [location, setLocation] = useState<GeoLocation | null>(null);
   
@@ -330,6 +333,13 @@ const App: React.FC = () => {
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
     >
+      {!online && (
+        <div className="fixed top-0 left-0 right-0 z-[1000] bg-red-500 flex items-center justify-center gap-2 text-white text-sm font-medium py-1">
+          <WifiOff size={14} />
+          İnternet bağlantısı yok. Çevrimdışı modda çalışılıyor.
+        </div>
+      )}
+
       <Background 
         city={location?.name || ''} 
         weatherCode={weather?.current.weather_code}
