@@ -18,3 +18,12 @@
 
 ## Testing
 - **Unit Tests:** Added unit tests for `convertTemperature` and `convertWindSpeed` helpers using `vitest`.
+
+## Features (Network Status Indicator)
+- **Offline Network Indicator:** Implemented a real-time visual indicator for PWA resilience and better error handling when the user's device goes offline.
+    - Integrated the `useNetworkStatus` hook from `src/utils/performance.ts` into `App.tsx`.
+    - Added a global offline banner at the top of the UI using the `WifiOff` icon from `lucide-react`.
+
+## Testing
+- **Network Status Tests:** Added unit tests for the `useNetworkStatus` hook in `src/utils/__tests__/performance.test.ts`.
+- **Test Infrastructure:** Added `"test": "vitest run"` to `package.json` scripts to improve test automation.
