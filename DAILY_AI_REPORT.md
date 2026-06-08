@@ -18,3 +18,12 @@
 
 ## Testing
 - **Unit Tests:** Added unit tests for `convertTemperature` and `convertWindSpeed` helpers using `vitest`.
+
+## Refactoring (New)
+- **SplashScreen Extraction:** Extracted the Splash Screen rendering logic from `App.tsx` into a new `src/components/SplashScreen.tsx` component to further improve modularity and reduce the size of `App.tsx`.
+
+## Features (New)
+- **Network Status Indicator:** Added a new global `NetworkStatusIndicator` component. It uses the `useNetworkStatus` hook from `src/utils/performance.ts` to display a fixed, offline banner when the user's internet connection drops.
+
+## Testing (New)
+- Added unit tests for `NetworkStatusIndicator` and `SplashScreen` using `vitest` and `@testing-library/react` to ensure they render correctly.
