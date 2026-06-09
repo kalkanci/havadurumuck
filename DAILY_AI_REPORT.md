@@ -18,3 +18,7 @@
 
 ## Testing
 - **Unit Tests:** Added unit tests for `convertTemperature` and `convertWindSpeed` helpers using `vitest`.
+
+## 2026-06-09
+### Refactoring
+- **API Reliability:** Replaced native `fetch` calls across `src/services/imageService.ts`, `src/services/astronomyService.ts`, and `src/services/translationService.ts` with the custom `fetchWithRetry` wrapper from `src/utils/api.ts`. This enhances the app's robustness by automatically retrying failed requests (e.g. 429 rate limits or 5xx server errors) with exponential backoff.
