@@ -18,3 +18,11 @@
 
 ## Testing
 - **Unit Tests:** Added unit tests for `convertTemperature` and `convertWindSpeed` helpers using `vitest`.
+
+## Features
+- **Network Status Indicator:** Added a global `NetworkStatusIndicator` component that conditionally renders a banner when the user loses internet connection, utilizing the `useNetworkStatus` hook from `src/utils/performance.ts`.
+- **PWA Settings Install:** Updated `SettingsModal` to include an "Uygulamayı Yükle" button that leverages the PWA `deferredPrompt` to allow users to install the app directly from the settings menu.
+
+## Testing
+- **Unit Tests:** Added unit tests for `NetworkStatusIndicator` testing online/offline rendering using `@testing-library/react` and `vitest`. All 6 tests passing.
+- **Frontend Verification:** Simulated offline/online events and PWA installation state in a Playwright script to verify correct UI rendering.
