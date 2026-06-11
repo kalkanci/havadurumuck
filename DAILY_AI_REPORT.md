@@ -18,3 +18,8 @@
 
 ## Testing
 - **Unit Tests:** Added unit tests for `convertTemperature` and `convertWindSpeed` helpers using `vitest`.
+
+## Features (PWA Install Banner)
+- **Settings Modal Integration:** Added a manual PWA install trigger to the Settings modal.
+    - Updated `SettingsModal` to accept an optional `onInstall` prop and render an "Uygulamayı Yükle" button using the `Download` icon from `lucide-react`.
+    - Integrated with existing `deferredPrompt` and `handleInstallClick` functionality in `App.tsx` for seamless installation.
