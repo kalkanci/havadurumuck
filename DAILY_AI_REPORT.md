@@ -18,3 +18,6 @@
 
 ## Testing
 - **Unit Tests:** Added unit tests for `convertTemperature` and `convertWindSpeed` helpers using `vitest`.
+
+## Features
+- **Offline Network Indicator**: Added `NetworkStatusIndicator` component that tracks browser connectivity status and displays a visual alert (red banner) to the user when offline, dismissing cleanly when back online. The component is integrated globally in `App.tsx`.
