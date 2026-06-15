@@ -9,6 +9,7 @@ import Search from './components/Search';
 import SkeletonLoader from './components/SkeletonLoader';
 import PWAInstallBanner from './components/PWAInstallBanner';
 import TodayView from './components/TodayView';
+import NetworkStatusIndicator from './components/NetworkStatusIndicator';
 
 const DailyForecast = React.lazy(() => import('./components/DailyForecast'));
 const FavoritesModal = React.lazy(() => import('./components/FavoritesModal'));
@@ -330,6 +331,7 @@ const App: React.FC = () => {
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
     >
+      <NetworkStatusIndicator />
       <Background 
         city={location?.name || ''} 
         weatherCode={weather?.current.weather_code}

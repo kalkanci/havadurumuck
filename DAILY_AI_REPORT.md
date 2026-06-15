@@ -18,3 +18,7 @@
 
 ## Testing
 - **Unit Tests:** Added unit tests for `convertTemperature` and `convertWindSpeed` helpers using `vitest`.
+
+## Additional Refactoring & Features
+- **Network Status Indicator:** Added a global `NetworkStatusIndicator` component using the `useNetworkStatus` hook to warn users when their internet connection drops. Integrated into `App.tsx`.
+- **API Error Handling Improvement:** Refactored `weatherService.ts` to gracefully handle optional Air Quality (AQI) API failures within `Promise.all()`, preventing total app crash during rate limits or server errors.
