@@ -18,3 +18,7 @@
 
 ## Testing
 - **Unit Tests:** Added unit tests for `convertTemperature` and `convertWindSpeed` helpers using `vitest`.
+
+- **App.tsx Refactoring**: Extracted inline splash screen layout into a dedicated `SplashScreen` component to improve code organization.
+- **Network Status Feature**: Created a `NetworkStatusIndicator` component leveraging the custom `useNetworkStatus` hook to show an offline banner to users when internet connection is lost.
+- **Testing**: Added DOM rendering tests for the new `SplashScreen` and `NetworkStatusIndicator` components using Vitest and React Testing Library. All tests pass successfully.
