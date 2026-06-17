@@ -18,3 +18,12 @@
 
 ## Testing
 - **Unit Tests:** Added unit tests for `convertTemperature` and `convertWindSpeed` helpers using `vitest`.
+
+## Feature Improvements
+- **Dynamic Alert Formatting:** Updated `checkWeatherAlerts` to accept and format temperatures and wind speeds using the user's selected unit settings instead of hardcoded metric units.
+- **Dynamic Smart Advice Formatting:** Updated `generateSmartAdvice` and `generateFallbackAdvice` to accept an optional `unit` parameter so the advice functions can generate formatted string outputs with accurate unit conversions in the future.
+- **Client-Side Reactive Updates:** Hooked up a `useEffect` inside `App.tsx` that triggers an instant recalculation of alerts whenever the user toggles temperature or wind speed unit settings without needing to hit the external API again.
+
+## Testing
+- Added unit tests checking the correct string output in `checkWeatherAlerts` when formatted to Fahrenheit and mph.
+- Verified components build correctly after updating props interfaces.
