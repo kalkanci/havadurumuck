@@ -147,7 +147,10 @@ export const fetchWeather = async (lat: number, lon: number): Promise<WeatherDat
   try {
     const [weatherRes, aqiRes] = await Promise.all([
       fetchWithRetry(`${WEATHER_API_URL}?${weatherParams.toString()}`),
-      fetchWithRetry(`${AIR_QUALITY_API_URL}?${aqiParams.toString()}`)
+      fetchWithRetry(`${AIR_QUALITY_API_URL}?${aqiParams.toString()}`).catch((err) => {
+        console.warn("AQI fetch failed, falling back", err);
+        return new Response(null, { status: 500 });
+      })
     ]);
 
     if (!weatherRes.ok) {
