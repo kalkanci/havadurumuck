@@ -18,3 +18,7 @@
 
 ## Testing
 - **Unit Tests:** Added unit tests for `convertTemperature` and `convertWindSpeed` helpers using `vitest`.
+
+- **Features:**
+    - **API Error Handling Improvement:** Wrapped the Air Quality API (`AQI`) request inside `weatherService.ts` with a `.catch()` block. This prevents the entire `Promise.all` call from rejecting if the AQI endpoint fails, returning a fallback response instead and preventing total app crashes.
+- **Testing:** Added a new unit test in `src/services/__tests__/weatherService.test.ts` to verify the graceful fallback handling.
