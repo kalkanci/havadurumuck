@@ -18,3 +18,9 @@
 
 ## Testing
 - **Unit Tests:** Added unit tests for `convertTemperature` and `convertWindSpeed` helpers using `vitest`.
+- **Network Status Indicator**: Added a visual warning (`NetworkStatusIndicator` component) that uses the `useNetworkStatus` hook to notify users immediately when the internet connection is lost.
+- **PWA Install Button**: Extended `SettingsModal` to include an "Install App" button which triggers the deferred install prompt, providing a fallback option for PWA installation via settings. Added the `Download` icon from `lucide-react`.
+
+## Testing
+- **NetworkStatusIndicator Unit Tests**: Created `NetworkStatusIndicator.test.tsx` verifying offline display logic using vitest and jsdom.
+- **Offline E2E Verification**: Tested offline PWA install behavior and UI responses with a custom Playwright script.
