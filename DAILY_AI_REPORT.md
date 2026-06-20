@@ -18,3 +18,6 @@
 
 ## Testing
 - **Unit Tests:** Added unit tests for `convertTemperature` and `convertWindSpeed` helpers using `vitest`.
+
+## Code Quality & Architecture
+- **API Error Handling:** Replaced all native `fetch` calls across external API services (`astronomyService`, `imageService`, `translationService`) with the robust `fetchWithRetry` utility. This provides consistent exponential backoff and improved resilience against network failures and rate limits.
