@@ -18,3 +18,8 @@
 
 ## Testing
 - **Unit Tests:** Added unit tests for `convertTemperature` and `convertWindSpeed` helpers using `vitest`.
+
+- **Offline Indicator Feature:** Added missing `NetworkStatusIndicator` component to visually alert users when internet connection is lost.
+    - Created `src/components/NetworkStatusIndicator.tsx` using `useNetworkStatus` and `lucide-react`.
+    - Included the indicator in `src/App.tsx`.
+    - Implemented unit tests for the offline behavior using `@testing-library/react` and `vitest`.

@@ -8,6 +8,7 @@ import Background from './components/Background';
 import Search from './components/Search';
 import SkeletonLoader from './components/SkeletonLoader';
 import PWAInstallBanner from './components/PWAInstallBanner';
+import NetworkStatusIndicator from './components/NetworkStatusIndicator';
 import TodayView from './components/TodayView';
 
 const DailyForecast = React.lazy(() => import('./components/DailyForecast'));
@@ -514,6 +515,8 @@ const App: React.FC = () => {
           </button>
         </div>
       </div>
+
+      <NetworkStatusIndicator />
 
     </div>
   );
