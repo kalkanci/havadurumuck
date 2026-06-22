@@ -15,6 +15,10 @@
     - Implemented `convertWindSpeed` helper in `src/utils/helpers.ts`.
     - Updated `TodayView`, `HourlyForecast`, `DailyForecast`, and `DetailsGrid` to pass and display wind speed in the selected unit.
     - Corrected the static metric unit from `km/s` to `km/h` in helper functions (`checkWeatherAlerts`).
+- **Network Status Indicator:** Implemented globally accessible network status banner.
+    - Created `NetworkStatusIndicator` component.
+    - Component uses the `useNetworkStatus` hook from `src/utils/performance.ts` to detect offline modes dynamically.
+    - Integrated the banner globally within `App.tsx`.
 
 ## Testing
 - **Unit Tests:** Added unit tests for `convertTemperature` and `convertWindSpeed` helpers using `vitest`.
