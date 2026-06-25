@@ -18,3 +18,5 @@
 
 ## Testing
 - **Unit Tests:** Added unit tests for `convertTemperature` and `convertWindSpeed` helpers using `vitest`.
+
+- **Offline Network Warning:** Added `NetworkStatusIndicator` component that utilizes the `useNetworkStatus` hook to display a sticky red warning banner when the user loses internet connection, improving the offline PWA experience.

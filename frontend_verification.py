@@ -1,59 +1,38 @@
 from playwright.sync_api import sync_playwright
-import time
 
-def run():
-    with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True)
-        # Grant geolocation permissions
-        context = browser.new_context(
-            permissions=['geolocation'],
-            geolocation={'latitude': 41.0138, 'longitude': 28.9497}, # Istanbul
-            viewport={'width': 375, 'height': 812} # Mobile View
-        )
-        page = context.new_page()
+def run_cuj(page, context):
+    page.goto("http://localhost:3000")
 
-        print("Navigating to app...")
-        page.goto("http://localhost:3000")
+    # Wait for the initial 'SplashScreen' to disappear
+    page.locator("text=Konum Bekleniyor...").wait_for(state="hidden", timeout=10000)
+    page.wait_for_timeout(1000)
 
-        # Wait for "İstanbul" or loading to finish
-        print("Waiting for location...")
-        try:
-            page.wait_for_selector("text=İstanbul", timeout=15000)
-            print("Location loaded: İstanbul")
-        except:
-            print("Timeout waiting for Istanbul. Checking page content...")
-            print(page.content())
+    # Bypass PWA Install Banner if it appears
+    page.evaluate("sessionStorage.setItem('pwa_dismissed', 'true')")
+    page.reload()
 
-        # Take screenshot of Initial State (Celsius)
-        time.sleep(3) # Wait for animation
-        page.screenshot(path="celsius.png")
-        print("Screenshot celsius.png taken")
+    page.locator("text=Konum Bekleniyor...").wait_for(state="hidden", timeout=10000)
+    page.wait_for_timeout(1000)
 
-        # Open Settings
-        print("Opening settings...")
-        try:
-            page.locator('button[aria-label="Ayarlar"]').click()
-            time.sleep(1)
+    # Simulate offline mode
+    context.set_offline(True)
+    page.evaluate("window.dispatchEvent(new Event('offline'))")
 
-            # Toggle Unit
-            print("Toggling unit...")
-            page.locator('text=Sıcaklık Birimi').click()
-            time.sleep(0.5)
+    page.wait_for_timeout(2000) # Give time for the UI to update
 
-            # Close Settings - finding the X button in the modal
-            # The modal has a close button at top right
-            page.locator('div[class*="fixed inset-0"] button svg.lucide-x').locator("..").click()
-
-            time.sleep(1) # Wait for modal close animation
-
-            # Take screenshot of Fahrenheit State
-            page.screenshot(path="fahrenheit.png")
-            print("Screenshot fahrenheit.png taken")
-        except Exception as e:
-            print(f"Error interacting with UI: {e}")
-            page.screenshot(path="error.png")
-
-        browser.close()
+    # Take screenshot of the offline banner
+    page.screenshot(path="/home/jules/verification/screenshots/verification.png")
+    page.wait_for_timeout(1000)
 
 if __name__ == "__main__":
-    run()
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        context = browser.new_context(
+            record_video_dir="/home/jules/verification/videos"
+        )
+        page = context.new_page()
+        try:
+            run_cuj(page, context)
+        finally:
+            context.close()
+            browser.close()
