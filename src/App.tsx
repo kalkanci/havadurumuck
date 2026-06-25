@@ -9,6 +9,7 @@ import Search from './components/Search';
 import SkeletonLoader from './components/SkeletonLoader';
 import PWAInstallBanner from './components/PWAInstallBanner';
 import TodayView from './components/TodayView';
+import NetworkStatusIndicator from './components/NetworkStatusIndicator';
 
 const DailyForecast = React.lazy(() => import('./components/DailyForecast'));
 const FavoritesModal = React.lazy(() => import('./components/FavoritesModal'));
@@ -378,6 +379,8 @@ const App: React.FC = () => {
           deferredPrompt={deferredPrompt} 
           onInstall={handleInstallClick} 
       />
+
+      <NetworkStatusIndicator />
 
       <div className="relative z-10 flex flex-col min-h-screen px-4 pb-24 max-w-md mx-auto w-full transition-transform duration-300">
         
