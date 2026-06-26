@@ -18,3 +18,9 @@
 
 ## Testing
 - **Unit Tests:** Added unit tests for `convertTemperature` and `convertWindSpeed` helpers using `vitest`.
+
+## Network and PWA Features
+- **Offline Indicator:** Created `src/components/NetworkStatusIndicator.tsx` using `useNetworkStatus` hook to show a fixed alert when the user is disconnected.
+- **PWA Install in Settings:** Updated `SettingsModal.tsx` with an optional `onInstall` prop to manually trigger the PWA installation via a button.
+- **App Integration:** Included `NetworkStatusIndicator` and passed `handleInstallClick` to `SettingsModal` in `App.tsx`.
+- **Testing:** Added unit tests for `NetworkStatusIndicator` and `SettingsModal` in `src/components/__tests__/`.
