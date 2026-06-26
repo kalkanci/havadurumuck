@@ -9,6 +9,7 @@ import Search from './components/Search';
 import SkeletonLoader from './components/SkeletonLoader';
 import PWAInstallBanner from './components/PWAInstallBanner';
 import TodayView from './components/TodayView';
+import NetworkStatusIndicator from './components/NetworkStatusIndicator';
 
 const DailyForecast = React.lazy(() => import('./components/DailyForecast'));
 const FavoritesModal = React.lazy(() => import('./components/FavoritesModal'));
@@ -336,6 +337,7 @@ const App: React.FC = () => {
         isDay={weather?.current.is_day}
         cosmicUrl={cosmicData?.url}
       />
+      <NetworkStatusIndicator />
       
       {/* Global Modals */}
       {location && isFavoritesOpen && (
@@ -369,6 +371,7 @@ const App: React.FC = () => {
             onClose={() => setIsSettingsOpen(false)}
             settings={settings}
             onUpdate={setSettings}
+            onInstall={handleInstallClick}
           />
         </React.Suspense>
       )}
