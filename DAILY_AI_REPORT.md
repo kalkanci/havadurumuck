@@ -18,3 +18,12 @@
 
 ## Testing
 - **Unit Tests:** Added unit tests for `convertTemperature` and `convertWindSpeed` helpers using `vitest`.
+
+## Features
+- **Network Status Indicator:** Added a global offline/online indicator.
+    - Implemented `<NetworkStatusIndicator>` component in `src/components/NetworkStatusIndicator.tsx` utilizing the existing `useNetworkStatus` hook from `src/utils/performance.ts`.
+    - Integrated `<NetworkStatusIndicator>` into the root layout of `App.tsx`.
+    - Shows an immediate red warning when offline and a green restored connection message briefly when coming back online.
+
+## Testing
+- **E2E Tests:** Appended network simulation tests to `frontend_verification.py` to confirm the offline/online UI appears correctly.
