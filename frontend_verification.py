@@ -53,6 +53,34 @@ def run():
             print(f"Error interacting with UI: {e}")
             page.screenshot(path="error.png")
 
+        # Test Offline Indicator
+        print("Testing offline indicator...")
+        try:
+            # Bypass PWA Install Banner if it's open
+            page.evaluate("sessionStorage.setItem('pwa_dismissed', 'true')")
+            page.keyboard.press('Escape')
+
+            context.set_offline(True)
+            page.evaluate("window.dispatchEvent(new Event('offline'))")
+            time.sleep(1) # wait for animation
+            page.wait_for_selector("text=İnternet bağlantısı yok", timeout=5000)
+            print("Offline indicator verified.")
+            page.screenshot(path="offline.png")
+            print("Screenshot offline.png taken")
+
+            context.set_offline(False)
+            page.evaluate("window.dispatchEvent(new Event('online'))")
+            time.sleep(1) # wait for animation
+            page.wait_for_selector("text=Bağlantı tekrar sağlandı", timeout=5000)
+            print("Online indicator verified.")
+            page.screenshot(path="online.png")
+            print("Screenshot online.png taken")
+            time.sleep(3) # wait for it to disappear
+
+        except Exception as e:
+            print(f"Error testing offline indicator: {e}")
+            page.screenshot(path="offline_error.png")
+
         browser.close()
 
 if __name__ == "__main__":
