@@ -18,3 +18,9 @@
 
 ## Testing
 - **Unit Tests:** Added unit tests for `convertTemperature` and `convertWindSpeed` helpers using `vitest`.
+
+## Features (Optimization Release)
+- **Offline/Network Status Indicator:** Added `NetworkStatusIndicator` to handle offline scenarios.
+    - Created `NetworkStatusIndicator` component in `src/components/NetworkStatusIndicator.tsx`.
+    - Integrated `NetworkStatusIndicator` to `App.tsx` globally to notify users when they are offline or on a slow network, improving PWA experience.
+- **Unit Tests:** Added unit tests for `NetworkStatusIndicator` handling different network states (offline, slow connection, online).
