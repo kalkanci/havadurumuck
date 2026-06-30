@@ -18,3 +18,4 @@
 
 ## Testing
 - **Unit Tests:** Added unit tests for `convertTemperature` and `convertWindSpeed` helpers using `vitest`.
+- **PWA Support**: Added an explicit 'Install App' button to the Settings menu to facilitate PWA installation, utilizing the existing PWA functionality within the app.
