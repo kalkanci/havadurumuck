@@ -18,3 +18,11 @@
 
 ## Testing
 - **Unit Tests:** Added unit tests for `convertTemperature` and `convertWindSpeed` helpers using `vitest`.
+
+## Network Status Indicator Feature Added
+- **Operations:**
+  - Added the `NetworkStatusIndicator` component in `src/components/NetworkStatusIndicator.tsx` using `useNetworkStatus`.
+  - Added unit tests for `NetworkStatusIndicator` in `src/components/__tests__/NetworkStatusIndicator.test.tsx` utilizing `vitest` and `@testing-library/react`.
+  - Integrated `NetworkStatusIndicator` within `App.tsx` directly above the `Background` element.
+  - Setup and configured `vitest.setup.ts` to implement tests globally alongside updated the `vite.config.ts`.
+- **Reason:** To visibly alert users when they lose internet connection, which leverages the pre-existing `useNetworkStatus` hook from `src/utils/performance.ts` while preserving performance optimizations.

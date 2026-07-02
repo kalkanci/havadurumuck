@@ -1,3 +1,4 @@
+import NetworkStatusIndicator from './components/NetworkStatusIndicator';
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Heart, Navigation, RefreshCw, Calendar, CloudSun, Loader2, Settings } from 'lucide-react';
 import { GeoLocation, WeatherData, WeatherAlert, PublicHoliday, AppSettings, AstronomyData } from './types';
@@ -330,6 +331,7 @@ const App: React.FC = () => {
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
     >
+      <NetworkStatusIndicator />
       <Background 
         city={location?.name || ''} 
         weatherCode={weather?.current.weather_code}
