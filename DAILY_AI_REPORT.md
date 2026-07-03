@@ -18,3 +18,9 @@
 
 ## Testing
 - **Unit Tests:** Added unit tests for `convertTemperature` and `convertWindSpeed` helpers using `vitest`.
+
+## 2026-01-30
+
+- **Type:** Refactor
+- **Description:** Updated `checkWeatherAlerts` and `App.tsx` to support dynamic weather alert updates based on user unit preferences (Celsius/Fahrenheit and kmh/mph). Temperature and wind speed text inside alert messages dynamically formats based on selected units while maintaining raw metric values for logic threshold evaluations.
+- **Why:** To improve user experience by rendering warning messages in the user's preferred units immediately, without requiring an additional network fetch.

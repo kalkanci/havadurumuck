@@ -177,7 +177,11 @@ export const triggerHapticFeedback = (pattern: number | number[] = 10) => {
 };
 
 // --- HAVA DURUMU UYARILARI ANALİZİ ---
-export const checkWeatherAlerts = (weather: WeatherData): WeatherAlert[] => {
+export const checkWeatherAlerts = (
+    weather: WeatherData,
+    unit: 'celsius' | 'fahrenheit' = 'celsius',
+    windSpeedUnit: 'kmh' | 'mph' = 'kmh'
+): WeatherAlert[] => {
     const alerts: WeatherAlert[] = [];
     const current = weather.current;
     const daily = weather.daily;
@@ -195,11 +199,13 @@ export const checkWeatherAlerts = (weather: WeatherData): WeatherAlert[] => {
 
     // 2. Aşırı Sıcaklık (> 35°C)
     if (current.temperature_2m > 35) {
+        const displayTemp = Math.round(convertTemperature(current.temperature_2m, unit));
+        const unitSymbol = unit === 'celsius' ? '°C' : '°F';
         alerts.push({
             type: 'heat',
             level: 'warning',
             title: 'Aşırı Sıcak',
-            message: `Sıcaklık ${Math.round(current.temperature_2m)}°C'ye ulaştı. Bol su tüketin ve güneşten korunun.`
+            message: `Sıcaklık ${displayTemp}${unitSymbol}'ye ulaştı. Bol su tüketin ve güneşten korunun.`
         });
     }
 
@@ -215,11 +221,13 @@ export const checkWeatherAlerts = (weather: WeatherData): WeatherAlert[] => {
 
     // 4. Şiddetli Rüzgar (> 50 km/h)
     if (current.wind_speed_10m > 50) {
+        const displayWind = Math.round(convertWindSpeed(current.wind_speed_10m, windSpeedUnit));
+        const windSymbol = windSpeedUnit === 'kmh' ? 'km/h' : 'mph';
         alerts.push({
             type: 'wind',
             level: 'warning',
             title: 'Şiddetli Rüzgar',
-            message: `Rüzgar hızı ${current.wind_speed_10m} km/h. Çatı uçması ve ağaç devrilmelerine karşı dikkatli olun.`
+            message: `Rüzgar hızı ${displayWind} ${windSymbol}. Çatı uçması ve ağaç devrilmelerine karşı dikkatli olun.`
         });
     }
 

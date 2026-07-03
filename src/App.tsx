@@ -105,6 +105,13 @@ const App: React.FC = () => {
     }
   }, [location]);
 
+  // Dynamically update alerts when weather or unit settings change
+  useEffect(() => {
+    if (weather) {
+      setAlerts(checkWeatherAlerts(weather, settings.temperatureUnit, settings.windSpeedUnit));
+    }
+  }, [weather, settings.temperatureUnit, settings.windSpeedUnit]);
+
   const haptic = useCallback((pattern?: number | number[]) => {
       if (settings.hapticsEnabled) {
           triggerHapticFeedback(pattern);
@@ -148,7 +155,6 @@ const App: React.FC = () => {
       setWeather(data);
       
       const generatedAlerts = checkWeatherAlerts(data);
-      setAlerts(generatedAlerts);
       
       if (generatedAlerts.some(a => a.level === 'critical')) {
           haptic([50, 100, 50]);
