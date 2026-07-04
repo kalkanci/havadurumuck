@@ -1,7 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { X, Settings, Vibrate, Thermometer, Wind } from 'lucide-react';
+import { X, Settings, Vibrate, Thermometer, Wind, Monitor, Sun, Moon } from 'lucide-react';
 import { AppSettings } from '../types';
 
 interface SettingsModalProps {
@@ -46,6 +46,27 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, settings
 
   const toggleWindSpeedUnit = () => {
     onUpdate({ ...settings, windSpeedUnit: settings.windSpeedUnit === 'kmh' ? 'mph' : 'kmh' });
+  };
+
+  const toggleThemeMode = () => {
+    const modes: Array<'system' | 'light' | 'dark'> = ['system', 'light', 'dark'];
+    const currentMode = settings.themeMode || 'system';
+    const nextIndex = (modes.indexOf(currentMode) + 1) % modes.length;
+    onUpdate({ ...settings, themeMode: modes[nextIndex] });
+  };
+
+  const getThemeIcon = () => {
+    const mode = settings.themeMode || 'system';
+    if (mode === 'system') return <Monitor size={18} />;
+    if (mode === 'light') return <Sun size={18} />;
+    return <Moon size={18} />;
+  };
+
+  const getThemeLabel = () => {
+    const mode = settings.themeMode || 'system';
+    if (mode === 'system') return 'Sistem';
+    if (mode === 'light') return 'Açık';
+    return 'Koyu';
   };
 
   return createPortal(
@@ -127,6 +148,26 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, settings
 
                 <div className="px-3 py-1 bg-white/5 rounded-lg border border-white/5 text-xs font-bold text-slate-300">
                     {settings.windSpeedUnit === 'kmh' ? 'km/h' : 'mph'}
+                </div>
+            </button>
+
+            {/* Theme Mode */}
+            <button
+                onClick={toggleThemeMode}
+                className="w-full bg-slate-900/50 p-4 rounded-2xl border border-white/5 flex items-center justify-between group active:scale-[0.98] transition-all"
+            >
+                <div className="flex items-center gap-3">
+                    <div className="p-2 rounded-lg transition-colors bg-indigo-500/20 text-indigo-400">
+                        {getThemeIcon()}
+                    </div>
+                    <div className="text-left">
+                        <span className="block text-slate-200 font-bold text-sm">Tema</span>
+                        <span className="text-xs text-slate-500">{getThemeLabel()}</span>
+                    </div>
+                </div>
+
+                <div className="px-3 py-1 bg-white/5 rounded-lg border border-white/5 text-xs font-bold text-slate-300">
+                    {getThemeLabel()}
                 </div>
             </button>
         </div>

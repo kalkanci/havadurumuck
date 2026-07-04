@@ -33,9 +33,14 @@ const App: React.FC = () => {
       const saved = localStorage.getItem('atmosfer_settings');
       if (saved) {
           const parsed = JSON.parse(saved);
-          return { ...parsed, temperatureUnit: parsed.temperatureUnit || 'celsius', windSpeedUnit: parsed.windSpeedUnit || 'kmh' };
+          return {
+              ...parsed,
+              temperatureUnit: parsed.temperatureUnit || 'celsius',
+              windSpeedUnit: parsed.windSpeedUnit || 'kmh',
+              themeMode: parsed.themeMode || 'system'
+          };
       }
-      return { hapticsEnabled: true, temperatureUnit: 'celsius', windSpeedUnit: 'kmh' };
+      return { hapticsEnabled: true, temperatureUnit: 'celsius', windSpeedUnit: 'kmh', themeMode: 'system' };
   });
 
   const [favorites, setFavorites] = useState<GeoLocation[]>(() => {
@@ -72,6 +77,38 @@ const App: React.FC = () => {
   useEffect(() => {
     localStorage.setItem('atmosfer_settings', JSON.stringify(settings));
   }, [settings]);
+
+  // Handle Theme Mode
+  useEffect(() => {
+    const root = document.documentElement;
+    const mode = settings.themeMode || 'system';
+
+    root.classList.remove('light', 'dark');
+
+    const isSystemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+    if (mode === 'dark' || (mode === 'system' && isSystemDark)) {
+      root.classList.add('dark');
+    } else if (mode === 'light' || (mode === 'system' && !isSystemDark)) {
+      root.classList.add('light');
+    }
+
+    // Listen to system changes if in system mode
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    const handleChange = (e: MediaQueryListEvent) => {
+      if (settings.themeMode === 'system') {
+        root.classList.remove('light', 'dark');
+        if (e.matches) {
+          root.classList.add('dark');
+        } else {
+          root.classList.add('light');
+        }
+      }
+    };
+
+    mediaQuery.addEventListener('change', handleChange);
+    return () => mediaQuery.removeEventListener('change', handleChange);
+  }, [settings.themeMode]);
 
   // Sekme değiştiğinde sayfayı en yukarı kaydır
   useEffect(() => {
