@@ -18,3 +18,17 @@
 
 ## Testing
 - **Unit Tests:** Added unit tests for `convertTemperature` and `convertWindSpeed` helpers using `vitest`.
+
+## YZ Operasyon Raporu: 04 July 2026
+**Görev:** "Dark Mode Toggle" özelliğinin eklenmesi
+
+**Yapılan Değişiklikler:**
+1. `src/types.ts` içindeki `AppSettings` arayüzüne `themeMode: 'system' | 'light' | 'dark'` özelliği eklendi.
+2. `src/App.tsx` dosyasında varsayılan ayarlar güncellendi ve temanın değişimi için `useEffect` hook'u entegre edildi. Bu sayede işletim sisteminin renk tercihlerine de (prefers-color-scheme) dinamik olarak uyum sağlandı.
+3. `src/components/SettingsModal.tsx` dosyasına `Monitor`, `Sun`, `Moon` simgelerini (lucide-react) içeren yeni bir "Tema" düğmesi eklendi.
+4. `src/styles/responsive.css` dosyası güncellenerek, HTML kök (root) etiketine eklenen `.light` ve `.dark` sınıflarının (class) varsayılan CSS değişkenlerini ezmesi (override) sağlandı.
+5. PWA ve React bileşenlerinin test edilebilmesi için yapılandırma dosyası (`vitest.config.ts`) eklendi.
+6. `SettingsModal` bileşeni için `jsdom` kullanılarak `SettingsModal.test.tsx` birim testleri oluşturuldu ve başarıyla çalıştırıldı.
+
+**Sonuç:**
+Mevcut mimari bozulmadan, harici bir kütüphane eklenmeden UI'a "Tema" seçeneği başarıyla kazandırıldı. Playwright ile frontend doğrulama testlerinden (UI ve video kaydı) geçti.

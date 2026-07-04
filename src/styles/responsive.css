@@ -323,18 +323,28 @@
   .gap-landscape { gap: var(--spacing-sm); }
 }
 
-/* Dark Mode (Already applied globally, but for completeness) */
+/* Light Mode Explicit (HTML class) */
+:root.light {
+  --color-bg: #ffffff;
+  --color-bg-secondary: #f3f4f6;
+  --color-glass: rgba(255, 255, 255, 0.8);
+  --color-text: #1f2937;
+  --color-text-secondary: #6b7280;
+}
+:root.light body { background-color: var(--color-bg); color: var(--color-text); }
+:root.light .glass-card { background-color: var(--color-glass); }
+
+/* Light Mode System Preference (when not explicitly dark) */
 @media (prefers-color-scheme: light) {
-  :root {
+  :root:not(.dark) {
     --color-bg: #ffffff;
     --color-bg-secondary: #f3f4f6;
     --color-glass: rgba(255, 255, 255, 0.8);
     --color-text: #1f2937;
     --color-text-secondary: #6b7280;
   }
-
-  body { background-color: var(--color-bg); color: var(--color-text); }
-  .glass-card { background-color: var(--color-glass); }
+  :root:not(.dark) body { background-color: var(--color-bg); color: var(--color-text); }
+  :root:not(.dark) .glass-card { background-color: var(--color-glass); }
 }
 
 /* Reduced Motion Support */
