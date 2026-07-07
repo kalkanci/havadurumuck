@@ -18,3 +18,16 @@
 
 ## Testing
 - **Unit Tests:** Added unit tests for `convertTemperature` and `convertWindSpeed` helpers using `vitest`.
+
+## 30 Ocak 2026 - NetworkStatusIndicator Eklendi
+
+**Görev:** Offline desteğini iyileştirmek için Ağ Durumu Göstergesi (NetworkStatusIndicator) bileşeni geliştirildi.
+
+**Detaylar:**
+- `src/components/NetworkStatusIndicator.tsx` oluşturuldu.
+- `useNetworkStatus` hook'u kullanılarak uygulamanın internet bağlantısı durumu dinlendi.
+- Bağlantı kesildiğinde kullanıcılara görsel uyarı (kırmızı banner) eklendi.
+- Bağlantı geri geldiğinde 3 saniye ekranda kalıp kaybolan "Bağlantı tekrar sağlandı" (yeşil banner) bildirimi oluşturuldu.
+- `App.tsx` içerisine global olarak entegre edildi ve UI hiyerarşisi (z-index, portal) doğru ayarlandı.
+
+**Kazanım:** PWA uyumluluğu ve kullanıcı deneyimi artırıldı. İnternet kesintilerinde UI kopukluklarının önüne geçildi.
